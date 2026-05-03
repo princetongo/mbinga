@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Bookings</h2>
+
+    {% for booking in bookings %}
+        <div class="card" style="margin-top:10px;">
+            <strong>{{ booking.service.name }}</strong><br>
+            👤 {{ booking.customer }}<br>
+            📅 {{ booking.date }} {{ booking.time }}<br>
+            Status: {{ booking.status }}
+
+            <form method="POST" action="{% url 'vip:update_booking' booking.id %}">
+                {% csrf_token %}
+                <button name="status" value="confirmed" class="btn btn-flame btn-sm">Accept</button>
+                <button name="status" value="cancelled" class="btn btn-danger btn-sm">Reject</button>
+            </form>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

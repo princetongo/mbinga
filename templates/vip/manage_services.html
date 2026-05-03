@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>My Services</h2>
+
+    {% for service in services %}
+        <div class="card" style="margin-top:10px;">
+            <strong>{{ service.name }}</strong> - ${{ service.price }}
+        </div>
+    {% empty %}
+        <p>No services yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

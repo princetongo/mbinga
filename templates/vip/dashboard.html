@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+    <h2>💎 VIP Dashboard</h2>
+
+    <p><strong>Business:</strong> {{ vip.business_name }}</p>
+    <p><strong>Location:</strong> {{ vip.location }}</p>
+
+    <hr>
+
+    <div style="display:flex; gap:20px; flex-wrap:wrap;">
+        <a href="{% url 'vip:services' %}" class="btn btn-flame">
+            Services ({{ services_count }})
+        </a>
+
+        <a href="{% url 'vip:bookings' %}" class="btn btn-flame">
+            Bookings ({{ bookings_count }})
+        </a>
+
+        <a href="{% url 'vip:add_service' %}" class="btn btn-ghost">
+            + Add Service
+        </a>
+    </div>
+</div>
+
+{% endblock %}

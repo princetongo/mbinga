@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+    <h2>Your Services</h2>
+
+    <a href="{% url 'vip:add_service' %}" class="btn btn-flame">+ Add Service</a>
+
+    <ul>
+        {% for service in services %}
+            <li>
+                {{ service.name }} - ${{ service.price }}
+            </li>
+        {% empty %}
+            <p>No services yet</p>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

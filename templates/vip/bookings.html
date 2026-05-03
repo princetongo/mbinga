@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom:16px;">📅 My Bookings</h2>
+
+    {% if bookings %}
+        <div style="display:flex;flex-direction:column;gap:12px;">
+            {% for booking in bookings %}
+                <div class="card" style="padding:14px;">
+                    
+                    <h3 style="margin-bottom:6px;">
+                        {{ booking.service.name }}
+                    </h3>
+
+                    <p style="font-size:0.85rem;color:var(--muted);">
+                        💼 {{ booking.vip.business_name }}
+                    </p>
+
+                    <p style="margin-top:6px;">
+                        📅 {{ booking.date }}  
+                        ⏰ {{ booking.time }}
+                    </p>
+
+                    <p style="margin-top:6px;">
+                        Status:
+                        <span style="
+                            {% if booking.status == 'confirmed' %}color:#4ade80;
+                            {% elif booking.status == 'cancelled' %}color:#f87171;
+                            {% else %}color:#facc15;
+                            {% endif %}
+                        ">
+                            {{ booking.status|title }}
+                        </span>
+                    </p>
+
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="color:var(--muted);">
+            You have no bookings yet.
+        </p>
+
+        <a href="{% url 'vip:list' %}" class="btn btn-flame" style="margin-top:12px;">
+            Browse VIP Services
+        </a>
+    {% endif %}
+</div>
+{% endblock %}

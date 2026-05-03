@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}{{ vip.business_name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ vip.business_name }}</h2>
+    <p style="color:var(--muted);margin-bottom:10px;">
+        📍 {{ vip.location }}
+    </p>
+
+    <p style="margin-bottom:20px;">
+        {{ vip.description|default:"No description available." }}
+    </p>
+
+    <h3 style="margin-bottom:10px;">💆 Services</h3>
+
+    {% if services %}
+        <div style="display:grid;gap:12px;">
+            {% for service in services %}
+                <div class="card" style="padding:14px;">
+                    <h4>{{ service.name }}</h4>
+
+                    <p style="font-size:0.85rem;color:var(--muted);">
+                        {{ service.description|default:"No details" }}
+                    </p>
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                        <span>💰 ${{ service.price }}</span>
+                        <span>⏱ {{ service.duration_minutes }} mins</span>
+                    </div>
+
+                    <a href="{% url 'vip:book' vip.id %}" 
+                       class="btn btn-flame btn-full" 
+                       style="margin-top:10px;">
+                        Book Now
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No services available.</p>
+    {% endif %}
+</div>
+{% endblock %}
